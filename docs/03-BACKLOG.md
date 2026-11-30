@@ -3,7 +3,7 @@
 > **Regra para o Agente:** Implementa apenas UMA tarefa por pedido. Escreve sempre testes unitários correspondentes e valida com `dotnet test`.
 
 ## Sprint 1: Estrutura da Solução e Domínio
-- [ ] **T1.1 — Scaffolding .NET 10 e Testes de Arquitetura:** Criar a solução `CortexMcp.sln`, os 5 projetos (`Cortex.Domain`, `Cortex.Application`, `Cortex.Infrastructure`, `Cortex.McpServer`, `Cortex.UnitTests`) com as referências entre camadas e um teste inicial (`CleanArchitectureTests.cs`) usando Reflection para garantir que `Cortex.Domain` e `Cortex.Application` nunca violam as regras de dependência.
+- [x] **T1.1 — Scaffolding .NET 10 e Testes de Arquitetura:** Criar a solução `CortexMcp.sln`, os 5 projetos (`Cortex.Domain`, `Cortex.Application`, `Cortex.Infrastructure`, `Cortex.McpServer`, `Cortex.UnitTests`) com as referências entre camadas e um teste inicial (`CleanArchitectureTests.cs`) usando Reflection para garantir que `Cortex.Domain` e `Cortex.Application` nunca violam as regras de dependência.
 - [ ] **T1.2 — Entidades e Value Objects do Domínio:** Implementar `ArchitectureRule`, `CodeSkeleton`, `MicroTask`, `TokenBudget` (com validação de limite > 0 e truncagem segura), `CompressedDiagnostic` e `ErrorFingerprint` em `Cortex.Domain`.
 - [ ] **T1.3 — Contratos (Interfaces) do Domínio:** Definir `IRuleRepository`, `ISkeletonRepository`, `ISignatureExtractor`, `ISecretSanitizer`, `ITokenCounter` e `IBuildValidator` em `Cortex.Domain`.
 
