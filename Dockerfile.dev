@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+
+WORKDIR /workspace
+
+# Instala ferramentas úteis para desenvolvimento e testes em container
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    sqlite3 \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+CMD ["sleep", "infinity"]

@@ -1,0 +1,33 @@
+services:
+  cortex-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: cortex-mcp-dev
+    volumes:
+      - .:/workspace
+      - nuget-cache:/root/.nuget/packages
+    working_dir: /workspace
+    environment:
+      - DOTNET_CLI_TELEMETRY_OPTOUT=1
+      - DOTNET_NOLOGO=1
+    networks:
+      - cortex-net
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: cortex-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - cortex-net
+
+volumes:
+  nuget-cache:
+  ollama-data:
+
+networks:
+  cortex-net:
+    driver: bridge
